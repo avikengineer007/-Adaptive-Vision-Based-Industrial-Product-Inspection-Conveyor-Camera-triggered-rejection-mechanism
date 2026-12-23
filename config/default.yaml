@@ -1,0 +1,68 @@
+# Adaptive Vision-Based Industrial Inspection Conveyor Configuration
+# All operational parameters are externalized here; no hardcoded values in code.
+
+system:
+  product_name: "bottle_cap"
+  mode: "simulator"  # simulator | hardware
+  log_level: "INFO"
+
+conveyor:
+  belt_speed_cm_s: 5.0
+  s1_to_s2_distance_cm: 25.0
+  s2_to_rejector_distance_cm: 8.0
+  rejector_lead_time_ms: 40.0
+  min_item_spacing_cm: 7.5
+  heartbeat_interval_ms: 100
+  heartbeat_timeout_ms: 500
+  verdict_timeout_ms: 180
+
+camera:
+  source: "simulator"  # device index (int), video path, or folder path
+  width: 640
+  height: 480
+  fps: 30
+  exposure: -6
+  focus: 20
+  white_balance: 4500
+
+quality_gate:
+  min_laplacian_var: 10.0
+  min_mean_brightness: 40.0
+  max_mean_brightness: 220.0
+  min_border_margin_px: 10
+
+roi:
+  target_size: [256, 256]
+  min_contour_area: 1500
+  max_contour_area: 80000
+
+rules:
+  enabled: true
+  min_diameter_px: 60
+  max_diameter_px: 220
+  min_circularity: 0.70
+  expected_hsv_hue_range: [0, 180]  # wide default; calibrated per product
+  min_saturation: 15
+
+anomaly:
+  backend: "efficientad"  # patchcore | efficientad | mock
+  threshold: 0.50
+  borderline_margin: 0.08
+  model_path: "data/models/active_model.pt"
+
+serial:
+  port: "COM3"
+  baudrate: 115200
+  ack_timeout_ms: 50
+  max_retries: 2
+
+storage:
+  db_path: "data/inspection.db"
+  save_dir: "data/captures"
+  save_rejects: true
+  save_borderline: true
+
+drift:
+  window_size: 100
+  score_shift_sigma: 2.0
+  reject_rate_delta_max: 0.05
