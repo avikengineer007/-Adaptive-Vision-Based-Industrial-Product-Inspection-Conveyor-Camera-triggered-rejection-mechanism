@@ -1,0 +1,2 @@
+# -Adaptive-Vision-Based-Industrial-Product-Inspection-Conveyor-Camera-triggered-rejection-mechanism
+Adaptive vision-based industrial inspection conveyor using Python, OpenCV, PyTorch (anomalib), and ESP32. Combines sensor-triggered capture, deterministic rule checks, and unsupervised anomaly detection with fail-closed safety, FIFO rejector timing, drift monitoring, and a rich CLI dashboard for real-time PASS/REJECT sorting.
